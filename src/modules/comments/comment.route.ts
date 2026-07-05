@@ -11,7 +11,7 @@ router.post(
     commentController.createComment,
 );
 
-router.get("/:commentId", commentController.getSingleComment);
+router.get("/:postId", commentController.getCommentByPostId);
 router.patch(
     "/:commentId",
     authorizeRole("USER", "AUTHOR", "ADMIN"),

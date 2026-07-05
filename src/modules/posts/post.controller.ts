@@ -27,7 +27,8 @@ const getPosts = catchAsync(
         sendResponse(res, {
             status: httpStatus.CREATED,
             message: "Post Retrived successfully",
-            data: result,
+            data: result.data,
+            meta: result.meta,
         });
     },
 );

@@ -44,20 +44,10 @@ class Comments {
         return comments;
     }
 
-    async getSingleCommentFromDB(commentId: string) {
-        const comment = await prisma.comment.findUniqueOrThrow({
+    async getCommentByPostId(postId: string) {
+        const comment = await prisma.comment.findMany({
             where: {
-                id: commentId,
-            },
-            include: {
-                post: {
-                    select: {
-                        id: true,
-                        title: true,
-                        authorId: true,
-                        views: true,
-                    },
-                },
+                postId,
             },
         });
 

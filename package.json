@@ -10,7 +10,8 @@
         "dev": "tsx watch src/server.ts",
         "build": "tsc",
         "start": "nodemon dist/server.js",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "stripe:webhook": "stripe listen --forward-to localhost:5000/api/subscription/webhook"
     },
     "devDependencies": {
         "@types/cookie-parser": "^1.4.10",
@@ -34,6 +35,7 @@
         "http-status": "^2.1.0",
         "jsonwebtoken": "^9.0.3",
         "nodemon": "^3.1.14",
-        "pg": "^8.22.0"
+        "pg": "^8.22.0",
+        "stripe": "^22.3.0"
     }
 }

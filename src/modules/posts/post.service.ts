@@ -1,4 +1,3 @@
-import { json } from "node:stream/consumers";
 import { PostWhereInput } from "../../../generated/prisma/models";
 import { prisma } from "../../lib/prisma";
 import {
@@ -9,6 +8,19 @@ import {
 
 class Posts {
     async createPostIntoDB(payload: ICreatePostPayload, userId: string) {
+        const user = await prisma.user.findUniqueOrThrow({
+            where: {
+                id: userId,
+            },
+            include: {
+                subscription: true,
+            },
+        });
+        if (payload.isPremium && user.subscription?.status !== "ACTIVE") {
+            throw new Error(
+                "You are not premium user.So you can not create Premium content",
+            );
+        }
         const result = await prisma.post.create({
             data: {
                 ...payload,
@@ -81,6 +93,10 @@ class Posts {
                 status: query.status,
             });
         }
+
+        andConditions.push({
+            isPremium: false,
+        });
 
         const posts = await prisma.post.findMany({
             // filtering and exact match without AND operator
@@ -232,7 +248,22 @@ class Posts {
                 comments: true,
             },
         });
-        return posts;
+
+        const totalPostCount = await prisma.post.count({
+            where: {
+                AND: andConditions,
+            },
+        });
+
+        return {
+            data: posts,
+            meta: {
+                page: page,
+                limit: limit,
+                total: totalPostCount,
+                totalPages: Math.ceil(totalPostCount / limit),
+            },
+        };
     }
     // better approch
     async getSiglePostFromDB(postId: string) {
@@ -251,6 +282,7 @@ class Posts {
             const post = await tx.post.findFirstOrThrow({
                 where: {
                     id: postId,
+                    isPremium: false,
                 },
                 include: {
                     author: {
