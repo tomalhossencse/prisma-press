@@ -34,7 +34,7 @@ export const globalErrorHandler = (
             errorMessage =
                 "Authentication failed against database server. Please check error credentials";
         } else if (err.errorCode === "P1001") {
-            statusCode = httpStatus.UNAUTHORIZED;
+            statusCode = httpStatus.BAD_REQUEST;
             errorMessage = "Can't reach database server ";
         }
     } else if (err instanceof Prisma.PrismaClientUnknownRequestError) {

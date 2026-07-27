@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../../lib/prisma";
 import { signToken, verifyToken } from "../../utils/jwt";
-import { JwtPayload } from "../../types";
+import { JwtPayload } from "jsonwebtoken";
 
 class AuthService {
     private async comparePassword(
@@ -44,14 +44,13 @@ class AuthService {
         const result = {
             accessToken,
             refreshToken,
-            user,
         };
 
         return result;
     }
 
     async refreshToken(refreshToken: string) {
-        const verfiedRefreshToken = verifyToken(
+        const { data: verfiedRefreshToken } = verifyToken(
             refreshToken,
             "refresh",
         ) as JwtPayload;

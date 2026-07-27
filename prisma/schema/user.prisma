@@ -4,7 +4,7 @@ model User {
     email        String       @unique
     password     String
     activeStatus ActiveStatus @default(ACTIVE)
-    role         Role         @default(AUTHOR)
+    role         Role         @default(USER)
     createdAt    DateTime     @default(now())
     updatedAt    DateTime     @updatedAt
     profile      Profile?

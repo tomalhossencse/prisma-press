@@ -6,7 +6,7 @@ const router = Router();
 
 router.post("/register", register);
 
-router.post("/me", authorizeRole("AUTHOR", "USER", "ADMIN"), getMyProfile);
+router.get("/me", authorizeRole("AUTHOR", "USER", "ADMIN"), getMyProfile);
 
 router.put(
     "/my-profile",

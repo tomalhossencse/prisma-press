@@ -58,7 +58,7 @@ class Posts {
             });
         }
 
-        if (query.content) {
+        if (query.title) {
             andConditions.push({ title: query.title });
         }
 

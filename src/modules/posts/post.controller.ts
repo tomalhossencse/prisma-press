@@ -49,7 +49,7 @@ const getSinglePost = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
         const postId = req.params.postId;
         if (!postId) {
-            throw new Error("Post is Required");
+            throw new Error("Post Id is Required");
         }
         const result = await postService.getSiglePostFromDB(postId as string);
         sendResponse(res, {

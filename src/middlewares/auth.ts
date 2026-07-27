@@ -6,6 +6,7 @@ import { sendResponse } from "../utils/sendResponse";
 import httpStatus from "http-status";
 import { Role } from "../../generated/prisma/enums";
 import { catchAsync } from "../utils/catchAsync";
+import { JwtPayload } from "jsonwebtoken";
 
 export const authorizeRole = (...roles: Role[]) => {
     return catchAsync(
@@ -16,7 +17,10 @@ export const authorizeRole = (...roles: Role[]) => {
                   ? req.headers.authorization?.split(" ")[1]
                   : req.headers.authorization;
 
-            const payload = verifyToken(accessToken, "access") as RUser;
+            const { data: payload } = verifyToken(
+                accessToken,
+                "access",
+            ) as JwtPayload;
 
             if (!payload) {
                 return sendResponse(res, {

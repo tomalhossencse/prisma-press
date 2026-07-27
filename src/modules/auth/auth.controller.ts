@@ -1,8 +1,6 @@
 import { NextFunction, type Request, type Response } from "express";
 import httpStatus from "http-status";
 import { sendResponse } from "../../utils/sendResponse";
-import { signToken } from "../../utils/jwt";
-import { RUser } from "../../types";
 import authService from "./auth.service";
 import { catchAsync } from "../../utils/catchAsync";
 

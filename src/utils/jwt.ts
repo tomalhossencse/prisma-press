@@ -1,7 +1,6 @@
 import jwt, { SignOptions } from "jsonwebtoken";
 import config from "../config";
 import { JwtPayload } from "../types";
-import { error } from "node:console";
 
 export const signToken = (payload: JwtPayload) => {
     const accessToken = jwt.sign(payload, config.jwt_access_secret, {
@@ -23,9 +22,15 @@ export const verifyToken = (token: string, type: "access" | "refresh") => {
                 : config.jwt_refresh_secret;
 
         const decode = jwt.verify(token, secret);
-        return decode;
+        return {
+            success: true,
+            data: decode,
+        };
     } catch (error: any) {
         console.log("Token verification Failed");
-        throw new Error(error.message);
+        return {
+            success: false,
+            error: error.message,
+        };
     }
 };
